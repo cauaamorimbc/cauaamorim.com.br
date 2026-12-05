@@ -12,6 +12,7 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <script>
     (function () {
+      document.documentElement.classList.add('js');
       try {
         var saved = localStorage.getItem('portfolio-theme');
         if (saved === 'light') {
@@ -111,10 +112,43 @@
 
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
-  <!-- Topo fixo (visível em todas as abas) -->
-  <header class="hero">
+  <!-- Barra superior fixa -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#topo" data-goto-top aria-label="Cauã Amorim, voltar ao topo">
+        <span class="brand-mark" aria-hidden="true"><img src="./profile.jpg" alt="" width="72" height="72" decoding="async" /></span>
+        <span class="brand-name">Cauã Amorim</span>
+      </a>
+
+      <div class="nav" id="site-nav" role="tablist" aria-label="Seções do portfólio">
+        <button class="nav-link" role="tab" id="tab-visao-geral" data-tab="visao-geral" aria-controls="panel-visao-geral" aria-selected="true" tabindex="0" type="button">Visão Geral</button>
+        <button class="nav-link" role="tab" id="tab-sobre-mim" data-tab="sobre-mim" aria-controls="panel-sobre-mim" aria-selected="false" tabindex="-1" type="button">Sobre mim</button>
+        <button class="nav-link" role="tab" id="tab-engenharia" data-tab="engenharia" aria-controls="panel-engenharia" aria-selected="false" tabindex="-1" type="button">Cases e Soluções</button>
+        <button class="nav-link" role="tab" id="tab-trajetoria" data-tab="trajetoria" aria-controls="panel-trajetoria" aria-selected="false" tabindex="-1" type="button">Trajetória</button>
+        <button class="nav-link" role="tab" id="tab-contato" data-tab="contato" aria-controls="panel-contato" aria-selected="false" tabindex="-1" type="button">Contato</button>
+        <span class="nav-indicator" aria-hidden="true"></span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Alternar entre modo escuro e claro">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+          <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero hero--pending" id="topo" aria-label="Apresentação">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-lines" aria-hidden="true"></div>
+
     <div class="container hero-grid">
-      <div class="hero-text">
+      <div class="hero-copy">
         <div class="hero-eyebrow">
           <span class="hero-name">Cauã Amorim</span>
           <span class="hero-location">Fortaleza, CE | Remoto em todo o Brasil</span>
@@ -129,11 +163,11 @@
         </ul>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://wa.me/5585986978352?text=Ol%C3%A1%2C%20Cau%C3%A3!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-primary" data-magnetic href="https://wa.me/5585986978352?text=Ol%C3%A1%2C%20Cau%C3%A3!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">
             <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
             Conversar no WhatsApp
           </a>
-          <a class="btn btn-ghost" href="#formulario" data-goto-form data-motivo="Diagnóstico Financeiro e Estruturação">
+          <a class="btn btn-ghost" data-magnetic href="#formulario" data-goto-form data-motivo="Diagnóstico Financeiro e Estruturação">
             <svg class="icon" aria-hidden="true"><use href="#i-form"></use></svg>
             Solicitar diagnóstico
           </a>
@@ -146,56 +180,34 @@
         </div>
       </figure>
     </div>
-  </header>
+  </section>
 
-  <!-- Navegação por abas -->
-  <nav class="tabbar" aria-label="Seções do portfólio">
-    <div class="container tabbar-inner">
-      <div class="tablist" role="tablist" aria-label="Seções do portfólio">
-        <button class="tab" role="tab" id="tab-visao-geral" data-tab="visao-geral" aria-controls="panel-visao-geral" aria-selected="true" tabindex="0" type="button">Visão Geral</button>
-        <button class="tab" role="tab" id="tab-sobre-mim" data-tab="sobre-mim" aria-controls="panel-sobre-mim" aria-selected="false" tabindex="-1" type="button">Sobre mim</button>
-        <button class="tab" role="tab" id="tab-engenharia" data-tab="engenharia" aria-controls="panel-engenharia" aria-selected="false" tabindex="-1" type="button">Cases e Soluções</button>
-        <button class="tab" role="tab" id="tab-trajetoria" data-tab="trajetoria" aria-controls="panel-trajetoria" aria-selected="false" tabindex="-1" type="button">Trajetória</button>
-        <button class="tab" role="tab" id="tab-contato" data-tab="contato" aria-controls="panel-contato" aria-selected="false" tabindex="-1" type="button">Contato</button>
-      </div>
-
-      <div class="theme-switch" role="group" aria-label="Alternar tema de exibição">
-        <button class="theme-option is-active" type="button" data-theme-value="dark" aria-pressed="true" aria-label="Modo escuro">
-          <svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>
-          <span>Escuro</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-value="light" aria-pressed="false" aria-label="Modo claro">
-          <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
-          <span>Claro</span>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <main id="conteudo" class="container panels">
+  <main id="conteudo">
 
     <!-- Aba 1: Visão Geral -->
     <section class="tabpanel" role="tabpanel" id="panel-visao-geral" aria-labelledby="tab-visao-geral" tabindex="0">
+      <div class="container">
+      <div class="section-kicker" aria-hidden="true"><span class="kicker-num">01</span><span class="kicker-label">Visão Geral</span><i class="kicker-line"></i></div>
       <div class="block">
         <h2 class="section-title">Como eu gero resultado</h2>
         <p class="lead-text">Ajudo empresas a organizarem seus números e a ganharem velocidade na rotina. Uno visão financeira prática com tecnologia e inteligência artificial para responder às perguntas que realmente importam no dia a dia de quem gerencia um negócio: para onde o dinheiro está indo, onde estão os gargalos da operação e como resolver em minutos o que hoje consome horas da equipe.</p>
 
         <dl class="proof-strip" aria-label="Destaques de atuação e formação">
           <div class="proof-item">
-            <dt class="proof-value">Método Consultivo</dt>
-            <dd class="proof-label">Imersão no modelo de negócio e nos dados para propor soluções realmente eficazes</dd>
+          <dt class="proof-value">Método Consultivo</dt>
+          <dd class="proof-label">Imersão no modelo de negócio e nos dados para propor soluções realmente eficazes</dd>
           </div>
           <div class="proof-item">
-            <dt class="proof-value proof-cyan">+20.000 linhas</dt>
-            <dd class="proof-label">De planilhas substituídas por controle visual de caixa</dd>
+          <dt class="proof-value proof-cyan">+20.000 linhas</dt>
+          <dd class="proof-label">De planilhas substituídas por controle visual de caixa</dd>
           </div>
           <div class="proof-item">
-            <dt class="proof-value">Contabilidade - UFC</dt>
-            <dd class="proof-label">Base contábil e financeira aplicada à gestão real</dd>
+          <dt class="proof-value">Contabilidade - UFC</dt>
+          <dd class="proof-label">Base contábil e financeira aplicada à gestão real</dd>
           </div>
           <div class="proof-item">
-            <dt class="proof-value proof-cyan">6 casos práticos</dt>
-            <dd class="proof-label">Soluções de BI, scraping e IA já validadas em operação</dd>
+          <dt class="proof-value proof-cyan">6 casos práticos</dt>
+          <dd class="proof-label">Soluções de BI, scraping e IA já validadas em operação</dd>
           </div>
         </dl>
       </div>
@@ -318,10 +330,13 @@
           </div>
         </aside>
       </div>
+      </div>
     </section>
 
     <!-- Aba 2: Sobre mim -->
     <section class="tabpanel" role="tabpanel" id="panel-sobre-mim" aria-labelledby="tab-sobre-mim" tabindex="0" hidden>
+      <div class="container">
+      <div class="section-kicker" aria-hidden="true"><span class="kicker-num">02</span><span class="kicker-label">Sobre mim</span><i class="kicker-line"></i></div>
       <div class="block">
         <div class="about-header">
           <div>
@@ -377,10 +392,13 @@
           </div>
         </aside>
       </div>
+      </div>
     </section>
 
     <!-- Aba 3: Cases e Soluções -->
     <section class="tabpanel" role="tabpanel" id="panel-engenharia" aria-labelledby="tab-engenharia" tabindex="0" hidden>
+      <div class="container">
+      <div class="section-kicker" aria-hidden="true"><span class="kicker-num">03</span><span class="kicker-label">Cases e Soluções</span><i class="kicker-line"></i></div>
       <div class="block">
         <aside class="notice notice-flex">
           <div>
@@ -524,10 +542,13 @@
           </div>
         </aside>
       </div>
+      </div>
     </section>
 
     <!-- Aba 3: Trajetória -->
     <section class="tabpanel" role="tabpanel" id="panel-trajetoria" aria-labelledby="tab-trajetoria" tabindex="0" hidden>
+      <div class="container">
+      <div class="section-kicker" aria-hidden="true"><span class="kicker-num">04</span><span class="kicker-label">Trajetória</span><i class="kicker-line"></i></div>
       <div class="block">
         <h2 class="section-title">Experiência Profissional</h2>
         <div class="timeline">
@@ -602,10 +623,13 @@
           </div>
         </aside>
       </div>
+      </div>
     </section>
 
     <!-- Aba 4: Contato -->
     <section class="tabpanel" role="tabpanel" id="panel-contato" aria-labelledby="tab-contato" tabindex="0" hidden>
+      <div class="container">
+      <div class="section-kicker" aria-hidden="true"><span class="kicker-num">05</span><span class="kicker-label">Contato</span><i class="kicker-line"></i></div>
       <div class="block">
         <h2 class="contact-lead">Quer organizar o financeiro da sua empresa, automatizar rotinas ou conversar sobre um projeto? Escolha o canal mais rápido abaixo.</h2>
         <p class="contact-sub">Atendimento remoto para todo o Brasil e presencial em Fortaleza, CE.</p>
@@ -680,6 +704,7 @@
           </button>
           <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></div>
         </form>
+      </div>
       </div>
     </section>
   </main>

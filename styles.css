@@ -268,10 +268,8 @@ ul { padding: 0; list-style: none; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
-  /* O rosto está cerca de 7% à direita do centro da foto original: zoom leve + deslocamento para centralizar */
-  transform: translateX(-8.2%) scale(1.17);
-  transform-origin: center;
+  /* Foto quadrada em moldura 4/5: o corte é só lateral; 55% centraliza o rosto na horizontal */
+  object-position: 55% center;
   filter: contrast(1.04) saturate(1.02);
 }
 

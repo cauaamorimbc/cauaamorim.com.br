@@ -1,0 +1,11 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Rascunhos e apoio local
+informacoes/
+Informações - Bases/
+
+# Configuração local de ferramentas
+.claude/

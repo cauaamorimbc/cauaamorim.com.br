@@ -8,7 +8,40 @@
   const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
 
   /* ------------------------------------------------------------------
-     Abas com sincronização de hash
+     Utilitários compartilhados
+     ------------------------------------------------------------------ */
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 1800);
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) { /* usa o fallback */ }
+    }
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+    area.remove();
+    return ok;
+  }
+
+  /* ------------------------------------------------------------------
+     Abas com sincronização de URL e histórico
      ------------------------------------------------------------------ */
   function initTabs() {
     const tablist = document.querySelector('[role="tablist"]');
@@ -18,7 +51,6 @@
 
     const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
     const ids = tabs.map((tab) => tab.dataset.tab);
-
     const panelOf = (id) => document.getElementById('panel-' + id);
 
     function centerTab(tab) {
@@ -35,7 +67,7 @@
       }
     }
 
-    function activate(id, { updateHash = true, focus = false, scroll = true } = {}) {
+    function activate(id, { updateHash = true, push = false, focus = false, scroll = true, animate = true } = {}) {
       if (!ids.includes(id)) id = DEFAULT_TAB;
 
       tabs.forEach((tab) => {
@@ -43,7 +75,10 @@
         tab.setAttribute('aria-selected', String(selected));
         tab.tabIndex = selected ? 0 : -1;
         const panel = panelOf(tab.dataset.tab);
-        if (panel) panel.hidden = !selected;
+        if (panel) {
+          panel.hidden = !selected;
+          panel.classList.toggle('is-animating', selected && animate);
+        }
         if (selected) {
           centerTab(tab);
           if (focus) tab.focus();
@@ -51,13 +86,14 @@
       });
 
       if (updateHash && window.location.hash !== '#' + id) {
-        history.replaceState(null, '', '#' + id);
+        if (push && history.pushState) history.pushState(null, '', '#' + id);
+        else history.replaceState(null, '', '#' + id);
       }
       if (scroll) keepContentInView();
     }
 
     tabs.forEach((tab) => {
-      tab.addEventListener('click', () => activate(tab.dataset.tab));
+      tab.addEventListener('click', () => activate(tab.dataset.tab, { push: true }));
     });
 
     tablist.addEventListener('keydown', (event) => {
@@ -69,33 +105,61 @@
       else if (event.key === 'End') next = tabs.length - 1;
       if (next === null) return;
       event.preventDefault();
-      activate(tabs[next].dataset.tab, { focus: true, scroll: false });
+      activate(tabs[next].dataset.tab, { focus: true, scroll: false, push: true });
     });
 
     return { activate, ids };
   }
 
   /* ------------------------------------------------------------------
-     Atalho de conversão: abre a aba Contato e rola até o formulário
+     Atalhos de navegação e pré-preenchimento do formulário
      ------------------------------------------------------------------ */
-  function goToForm(tabs, { updateHash = true } = {}) {
-    tabs.activate('contato', { updateHash, scroll: false });
+  function goToForm(tabs, { updateHash = true, push = true, motivo = '', assunto = '' } = {}) {
+    tabs.activate('contato', { updateHash, push, scroll: false });
     const form = document.getElementById('formulario');
     if (!form) return;
-    // O painel já está visível (hidden removido de forma síncrona), então o layout é válido
-    const bar = document.querySelector('.tabbar');
-    const offset = (bar ? bar.offsetHeight : 0) + 16;
-    const top = form.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top, behavior: scrollBehavior });
-    const first = form.querySelector('input, select, textarea');
-    if (first) first.focus({ preventScroll: true });
+
+    if (motivo && form.elements.motivo) {
+      const hasOption = Array.from(form.elements.motivo.options).some((opt) => opt.value === motivo);
+      if (hasOption) {
+        form.elements.motivo.value = motivo;
+        form.elements.motivo.dispatchEvent(new Event('change'));
+      }
+    }
+
+    if (assunto && form.elements.mensagem && !form.elements.mensagem.value.trim()) {
+      form.elements.mensagem.value = assunto;
+    }
+
+    const target = form.closest('.block') || form;
+    requestAnimationFrame(() => {
+      const bar = document.querySelector('.tabbar');
+      const offset = (bar ? bar.offsetHeight : 0) + 16;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: scrollBehavior });
+
+      const firstEmpty = form.elements.nome && !form.elements.nome.value.trim()
+        ? form.elements.nome
+        : form.querySelector('input, select, textarea');
+      if (firstEmpty) firstEmpty.focus({ preventScroll: true });
+    });
   }
 
-  function initFormShortcuts(tabs) {
+  function initShortcuts(tabs) {
     document.querySelectorAll('[data-goto-form]').forEach((el) => {
       el.addEventListener('click', (event) => {
         event.preventDefault();
-        goToForm(tabs);
+        goToForm(tabs, {
+          motivo: el.dataset.motivo || '',
+          assunto: el.dataset.assunto || '',
+        });
+      });
+    });
+
+    document.querySelectorAll('[data-goto-tab]').forEach((el) => {
+      el.addEventListener('click', (event) => {
+        event.preventDefault();
+        tabs.activate(el.dataset.gotoTab, { push: true, scroll: true });
       });
     });
   }
@@ -103,12 +167,38 @@
   function applyHash(tabs, { initial = false } = {}) {
     const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
     if (hash === FORM_HASH) {
-      goToForm(tabs, { updateHash: false });
+      goToForm(tabs, { updateHash: false, push: false });
       return;
     }
     tabs.activate(tabs.ids.includes(hash) ? hash : DEFAULT_TAB, {
       updateHash: false,
       scroll: !initial,
+      animate: !initial,
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Filtro de Cases por área
+     ------------------------------------------------------------------ */
+  function initCaseFilters() {
+    const buttons = Array.from(document.querySelectorAll('[data-filter]'));
+    const cards = Array.from(document.querySelectorAll('#cases-grid .case'));
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        buttons.forEach((btn) => {
+          const active = btn === button;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+
+        cards.forEach((card) => {
+          const categories = (card.dataset.category || '').split(/\s+/);
+          card.hidden = filter !== 'all' && !categories.includes(filter);
+        });
+      });
     });
   }
 
@@ -116,36 +206,6 @@
      Cópia rápida de contatos
      ------------------------------------------------------------------ */
   function initCopy() {
-    const toast = document.getElementById('toast');
-    let toastTimer = null;
-
-    function showToast(message) {
-      if (!toast) return;
-      toast.textContent = message;
-      toast.classList.add('is-visible');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 1800);
-    }
-
-    async function copyText(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(text);
-          return true;
-        } catch (_) { /* usa o fallback */ }
-      }
-      const area = document.createElement('textarea');
-      area.value = text;
-      area.setAttribute('readonly', '');
-      area.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
-      document.body.appendChild(area);
-      area.select();
-      let ok = false;
-      try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
-      area.remove();
-      return ok;
-    }
-
     document.querySelectorAll('[data-copy]').forEach((button) => {
       const label = button.querySelector('.copy-text');
       const original = label ? label.textContent : '';
@@ -248,20 +308,37 @@
         return;
       }
 
-      const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(buildMessage());
-      const opened = window.open(url, '_blank', 'noopener');
+      const message = buildMessage();
+      const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+      window.open(url, '_blank', 'noopener');
 
       if (feedback) {
         feedback.textContent = '';
-        feedback.append('Mensagem preparada. O WhatsApp foi aberto em uma nova aba para concluir o envio. ');
-        if (!opened) {
-          const link = document.createElement('a');
-          link.href = url;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          link.textContent = 'Se não abriu, clique aqui.';
-          feedback.append(link);
-        }
+
+        const statusText = document.createElement('p');
+        statusText.textContent = 'Mensagem preparada. O WhatsApp foi aberto em uma nova aba para concluir o envio.';
+
+        const actions = document.createElement('div');
+        actions.className = 'feedback-actions';
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.className = 'btn btn-ghost btn-sm';
+        link.textContent = 'Abrir WhatsApp novamente';
+
+        const copyMsgBtn = document.createElement('button');
+        copyMsgBtn.type = 'button';
+        copyMsgBtn.className = 'copy-btn';
+        copyMsgBtn.textContent = 'Copiar mensagem pronta';
+        copyMsgBtn.addEventListener('click', async () => {
+          const ok = await copyText(message);
+          showToast(ok ? 'Mensagem copiada!' : 'Não foi possível copiar');
+        });
+
+        actions.append(link, copyMsgBtn);
+        feedback.append(statusText, actions);
         feedback.hidden = false;
       }
       form.reset();
@@ -269,15 +346,56 @@
   }
 
   /* ------------------------------------------------------------------
+     Seletor de tema (Escuro / Claro)
+     ------------------------------------------------------------------ */
+  function initTheme() {
+    const buttons = Array.from(document.querySelectorAll('[data-theme-value]'));
+    if (!buttons.length) return;
+
+    const root = document.documentElement;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(theme, { persist = true } = {}) {
+      const isLight = theme === 'light';
+      if (isLight) root.setAttribute('data-theme', 'light');
+      else root.removeAttribute('data-theme');
+
+      if (themeMeta) {
+        themeMeta.setAttribute('content', isLight ? '#F8FAFC' : '#09090B');
+      }
+
+      buttons.forEach((btn) => {
+        const active = btn.dataset.themeValue === (isLight ? 'light' : 'dark');
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      if (persist) {
+        try { localStorage.setItem('portfolio-theme', isLight ? 'light' : 'dark'); } catch (_) {}
+      }
+    }
+
+    const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    applyTheme(current, { persist: false });
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.themeValue));
+    });
+  }
+
+  /* ------------------------------------------------------------------
      Inicialização
      ------------------------------------------------------------------ */
   function init() {
+    initTheme();
     const tabs = initTabs();
     if (tabs) {
-      initFormShortcuts(tabs);
+      initShortcuts(tabs);
       applyHash(tabs, { initial: true });
       window.addEventListener('hashchange', () => applyHash(tabs));
+      window.addEventListener('popstate', () => applyHash(tabs));
     }
+    initCaseFilters();
     initCopy();
     initForm();
   }

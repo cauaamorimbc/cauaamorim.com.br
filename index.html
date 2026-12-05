@@ -3,20 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cauã Amorim | Organização Financeira, Inteligência de Dados e Automação</title>
+  <title>Cauã Amorim | Organização Financeira, Dados e Automação para Empresas</title>
   <meta name="description" content="Ajudo empresas a terem clareza sobre o caixa, encontrarem gargalos na operação e substituírem tarefas manuais repetitivas por painéis visuais e soluções com inteligência artificial." />
   <meta name="author" content="Cauã Amorim" />
   <meta name="theme-color" content="#09090B" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="color-scheme" content="dark light" />
   <link rel="canonical" href="https://cauaamorim.com.br/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', '#F8FAFC');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Cauã Amorim" />
   <meta property="og:url" content="https://cauaamorim.com.br/" />
-  <meta property="og:title" content="Cauã Amorim | Organização Financeira, Inteligência de Dados e Automação" />
+  <meta property="og:title" content="Cauã Amorim | Organização Financeira, Dados e Automação para Empresas" />
   <meta property="og:description" content="Ajudo empresas a terem clareza sobre o caixa, encontrarem gargalos na operação e substituírem tarefas manuais repetitivas por painéis visuais e soluções com inteligência artificial." />
   <meta property="og:image" content="https://cauaamorim.com.br/profile.jpg" />
   <meta property="og:image:width" content="726" />
@@ -25,7 +37,7 @@
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Cauã Amorim | Organização Financeira, Inteligência de Dados e Automação" />
+  <meta name="twitter:title" content="Cauã Amorim | Organização Financeira, Dados e Automação para Empresas" />
   <meta name="twitter:description" content="Ajudo empresas a terem clareza sobre o caixa, encontrarem gargalos na operação e substituírem tarefas manuais repetitivas por painéis visuais e soluções com inteligência artificial." />
   <meta name="twitter:image" content="https://cauaamorim.com.br/profile.jpg" />
 
@@ -45,8 +57,25 @@
     "url": "https://cauaamorim.com.br/",
     "image": "https://cauaamorim.com.br/profile.jpg",
     "jobTitle": "Consultor Empresarial",
+    "description": "Consultoria em organização financeira, inteligência de dados, BI e automação com IA para empresas.",
     "email": "mailto:caua.a.amorim@gmail.com",
-    "address": { "@type": "PostalAddress", "addressLocality": "Fortaleza", "addressRegion": "CE", "addressCountry": "BR" }
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Universidade Federal do Ceará"
+    },
+    "knowsAbout": [
+      "Organização Financeira",
+      "Fluxo de Caixa",
+      "Business Intelligence",
+      "Automação de Processos",
+      "Inteligência Artificial Aplicada"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Fortaleza",
+      "addressRegion": "CE",
+      "addressCountry": "BR"
+    }
   }
   </script>
 </head>
@@ -68,6 +97,16 @@
     <symbol id="i-form" viewBox="0 0 24 24">
       <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 4.5h14A1.5 1.5 0 0 1 20.5 6v12a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18V6A1.5 1.5 0 0 1 5 4.5Zm3 4.5h8M8 12.5h8M8 16h4.5"/>
     </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.2 14.5A8.2 8.2 0 0 1 9.5 3.8a8.5 8.5 0 1 0 10.7 10.7Z"/>
+    </symbol>
   </svg>
 
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -76,15 +115,16 @@
   <header class="hero">
     <div class="container hero-grid">
       <div class="hero-text">
-        <h1>
+        <div class="hero-eyebrow">
           <span class="hero-name">Cauã Amorim</span>
-          <span class="hero-title">Organização Financeira, Inteligência de Dados e Automação para Empresas</span>
-        </h1>
+          <span class="hero-location">Fortaleza, CE | Remoto em todo o Brasil</span>
+        </div>
+        <h1 class="hero-title">Organização Financeira, Dados e Automação para Empresas</h1>
         <p class="hero-subtitle">Ajudo empresas a terem clareza sobre o caixa, encontrarem gargalos na operação e substituírem tarefas manuais repetitivas por painéis visuais e soluções com inteligência artificial.</p>
 
         <ul class="tags" aria-label="Áreas de atuação">
-          <li class="tag tag-amber">Ajuda com meu negócio</li>
-          <li class="tag tag-cyan">Automação &amp; IA</li>
+          <li class="tag tag-amber">Consultoria Financeira</li>
+          <li class="tag tag-cyan">Automação, BI &amp; IA</li>
           <li class="tag">Projetos e Parcerias</li>
         </ul>
 
@@ -93,9 +133,9 @@
             <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
             Conversar no WhatsApp
           </a>
-          <a class="btn btn-ghost" href="#contato" data-goto-form>
+          <a class="btn btn-ghost" href="#formulario" data-goto-form data-motivo="Diagnóstico Financeiro e Estruturação">
             <svg class="icon" aria-hidden="true"><use href="#i-form"></use></svg>
-            Preencher formulário
+            Solicitar diagnóstico
           </a>
         </div>
       </div>
@@ -110,12 +150,24 @@
 
   <!-- Navegação por abas -->
   <nav class="tabbar" aria-label="Seções do portfólio">
-    <div class="container">
+    <div class="container tabbar-inner">
       <div class="tablist" role="tablist" aria-label="Seções do portfólio">
         <button class="tab" role="tab" id="tab-visao-geral" data-tab="visao-geral" aria-controls="panel-visao-geral" aria-selected="true" tabindex="0" type="button">Visão Geral</button>
-        <button class="tab" role="tab" id="tab-engenharia" data-tab="engenharia" aria-controls="panel-engenharia" aria-selected="false" tabindex="-1" type="button">Engenharia e Cases</button>
+        <button class="tab" role="tab" id="tab-sobre-mim" data-tab="sobre-mim" aria-controls="panel-sobre-mim" aria-selected="false" tabindex="-1" type="button">Sobre mim</button>
+        <button class="tab" role="tab" id="tab-engenharia" data-tab="engenharia" aria-controls="panel-engenharia" aria-selected="false" tabindex="-1" type="button">Cases e Soluções</button>
         <button class="tab" role="tab" id="tab-trajetoria" data-tab="trajetoria" aria-controls="panel-trajetoria" aria-selected="false" tabindex="-1" type="button">Trajetória</button>
         <button class="tab" role="tab" id="tab-contato" data-tab="contato" aria-controls="panel-contato" aria-selected="false" tabindex="-1" type="button">Contato</button>
+      </div>
+
+      <div class="theme-switch" role="group" aria-label="Alternar tema de exibição">
+        <button class="theme-option is-active" type="button" data-theme-value="dark" aria-pressed="true" aria-label="Modo escuro">
+          <svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>
+          <span>Escuro</span>
+        </button>
+        <button class="theme-option" type="button" data-theme-value="light" aria-pressed="false" aria-label="Modo claro">
+          <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <span>Claro</span>
+        </button>
       </div>
     </div>
   </nav>
@@ -125,32 +177,89 @@
     <!-- Aba 1: Visão Geral -->
     <section class="tabpanel" role="tabpanel" id="panel-visao-geral" aria-labelledby="tab-visao-geral" tabindex="0">
       <div class="block">
-        <h2 class="section-title">Apresentação</h2>
-        <p class="lead-text">Ajudo empresas a organizarem seus números e a ganharem velocidade na rotina. Uno visão financeira prática com tecnologia e inteligência artificial para responder às perguntas que realmente importam no dia a dia de quem gerencia um negócio: para onde o dinheiro está indo, onde estão os gargalos da operação e como resolver problemas que hoje consomem horas da equipe em poucos minutos.</p>
+        <h2 class="section-title">Como eu gero resultado</h2>
+        <p class="lead-text">Ajudo empresas a organizarem seus números e a ganharem velocidade na rotina. Uno visão financeira prática com tecnologia e inteligência artificial para responder às perguntas que realmente importam no dia a dia de quem gerencia um negócio: para onde o dinheiro está indo, onde estão os gargalos da operação e como resolver em minutos o que hoje consome horas da equipe.</p>
+
+        <dl class="proof-strip" aria-label="Destaques de atuação e formação">
+          <div class="proof-item">
+            <dt class="proof-value">Método Consultivo</dt>
+            <dd class="proof-label">Imersão no modelo de negócio e nos dados para propor soluções realmente eficazes</dd>
+          </div>
+          <div class="proof-item">
+            <dt class="proof-value proof-cyan">+20.000 linhas</dt>
+            <dd class="proof-label">De planilhas substituídas por controle visual de caixa</dd>
+          </div>
+          <div class="proof-item">
+            <dt class="proof-value">Contabilidade - UFC</dt>
+            <dd class="proof-label">Base contábil e financeira aplicada à gestão real</dd>
+          </div>
+          <div class="proof-item">
+            <dt class="proof-value proof-cyan">6 casos práticos</dt>
+            <dd class="proof-label">Soluções de BI, scraping e IA já validadas em operação</dd>
+          </div>
+        </dl>
       </div>
 
       <div class="block">
         <h2 class="section-title">O que eu faço na prática</h2>
         <div class="grid-2">
-          <article class="card">
-            <span class="card-index">01</span>
-            <h3 class="card-title">Organização Financeira e Plano de Ação</h3>
+          <article class="card pillar-card">
+            <div class="card-head">
+              <span class="card-index">01 - FINANÇAS E GESTÃO</span>
+              <h3 class="card-title">Organização Financeira e Plano de Ação</h3>
+            </div>
             <ul class="feature-list">
               <li><strong>Diagnóstico e Plano de Ação:</strong> Análise prática da operação para identificar onde a empresa está perdendo dinheiro ou travando o crescimento, com um plano direto de correção.</li>
               <li><strong>Fluxo de Caixa e Rotinas Financeiras:</strong> Organização das entradas, saídas e conciliações para que o dono saiba exatamente quanto tem e quanto vai sobrar no caixa.</li>
               <li><strong>Indicadores para Decisão:</strong> Definição e acompanhamento dos números-chave do negócio para você decidir com base em fatos, não no achismo.</li>
               <li><strong>Análise de Margem e Viabilidade:</strong> Avaliação real de custos, preços e rentabilidade para garantir que o volume de vendas vire lucro no final do mês.</li>
             </ul>
+            <div class="card-footer">
+              <a class="inline-cta" href="#formulario" data-goto-form data-motivo="Diagnóstico Financeiro e Estruturação">
+                Quero organizar meu financeiro
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+            </div>
           </article>
-          <article class="card">
-            <span class="card-index card-index-cyan">02</span>
-            <h3 class="card-title">Automação, Painéis Visuais (BI) e Inteligência Artificial</h3>
+
+          <article class="card pillar-card">
+            <div class="card-head">
+              <span class="card-index card-index-cyan">02 - DADOS, AUTOMAÇÃO E IA</span>
+              <h3 class="card-title">Automação, Painéis Visuais (BI) e Inteligência Artificial</h3>
+            </div>
             <ul class="feature-list feature-list-cyan">
               <li><strong>Painéis Visuais de Gestão (BI):</strong> Transformação de planilhas longas e confusas em telas visuais simples, atualizadas e fáceis de acompanhar.</li>
               <li><strong>Automação de Tarefas Manuais:</strong> Criação de robôs e fluxos automáticos para organizar extratos, conferir estoque e integrar sistemas sem trabalho manual repetitivo.</li>
               <li><strong>Inteligência Artificial Aplicada à Operação:</strong> Uso de modelos de IA para detectar falhas de atendimento, identificar promoções que dão prejuízo e antecipar gargalos.</li>
               <li><strong>Relatórios e Apresentações em Minutos:</strong> Uso estruturado de IA para cruzar dados e montar relatórios gerenciais que antes levavam horas da equipe.</li>
             </ul>
+            <div class="card-footer">
+              <a class="inline-cta inline-cta-cyan" href="#formulario" data-goto-form data-motivo="Automação de Processos, BI e Soluções com IA Aplicada">
+                Quero automatizar minha rotina
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2 class="section-title">Como funciona o trabalho</h2>
+        <div class="grid-3">
+          <article class="card step-card">
+            <span class="card-index">ETAPA 01</span>
+            <h3 class="card-title">Diagnóstico direto</h3>
+            <p class="card-text">Mapeamento rápido dos números, planilhas e gargalos que hoje consomem tempo ou escondem perdas financeiras.</p>
+          </article>
+          <article class="card step-card">
+            <span class="card-index card-index-cyan">ETAPA 02</span>
+            <h3 class="card-title">Estrutura e automação</h3>
+            <p class="card-text">Construção do plano financeiro, painel visual ou robô sob medida para a realidade do seu sistema e da sua equipe.</p>
+          </article>
+          <article class="card step-card">
+            <span class="card-index">ETAPA 03</span>
+            <h3 class="card-title">Clareza e autonomia</h3>
+            <p class="card-text">Entrega funcional e organizada para você acompanhar o caixa e tomar decisões rápidas com segurança nos dados.</p>
           </article>
         </div>
       </div>
@@ -160,7 +269,7 @@
         <div class="stack">
           <article class="card">
             <h3 class="card-title">Consultor Empresarial <span class="pipe" aria-hidden="true">|</span> Liberdata Consultoria</h3>
-            <p class="meta">Período: Junho de 2026 até o presente</p>
+            <p class="meta">Junho de 2026 até o presente</p>
             <ul class="bullet-list">
               <li>Condução de diagnósticos financeiros e planos de ação para encontrar gargalos na operação e melhorar os resultados das empresas.</li>
               <li>Organização de fluxo de caixa, sistemas de controle de estoque e otimização das rotinas diárias.</li>
@@ -169,10 +278,10 @@
           </article>
           <article class="card">
             <h3 class="card-title">Co-fundador e Apoio Estratégico e Operacional <span class="pipe" aria-hidden="true">|</span> Vuou Passagens Aéreas e Viagens</h3>
-            <p class="meta">Período: 2025 até o presente | Site: <a class="link" href="https://souvuou.com.br" target="_blank" rel="noopener noreferrer">souvuou.com.br</a></p>
+            <p class="meta">2025 até o presente | Site: <a class="link" href="https://souvuou.com.br" target="_blank" rel="noopener noreferrer">souvuou.com.br</a></p>
             <ul class="bullet-list">
-              <li>Co-fundador desde a ideia inicial até a estruturação e formalização da agência de viagens credenciada pelo Cadastur, focada em atendimento próximo, gestão inteligente de milhas e emissões de passagens com condições melhores que as oferecidas diretamente pelas companhias aéreas.</li>
-              <li><strong>Atuação:</strong> Por decisão estratégica para direcionar foco total aos projetos de consultoria empresarial, houve saída apenas do contrato social (QSA), mantendo atuação ativa até hoje na operação, viabilidade financeira e estratégia da agência.</li>
+              <li>Co-fundador desde a ideia inicial até a estruturação e formalização da agência credenciada pelo Cadastur, focada em atendimento próximo, gestão inteligente de milhas e emissões com condições melhores que as oferecidas diretamente pelas companhias aéreas.</li>
+              <li><strong>Atuação atual:</strong> Com foco principal dedicado aos projetos de consultoria empresarial, sigo apoiando de forma ativa a operação, a viabilidade financeira e a estratégia comercial da agência.</li>
             </ul>
           </article>
         </div>
@@ -183,107 +292,323 @@
         <div class="grid-2">
           <article class="card">
             <h3 class="card-title">Graduação em Ciências Contábeis</h3>
-            <p class="card-text">Universidade Federal do Ceará (UFC)</p>
+            <p class="meta">Universidade Federal do Ceará (UFC)</p>
+            <p class="card-text">Formação voltada à contabilidade gerencial, análise de demonstrações financeiras, custos e controle patrimonial aplicados ao dia a dia das empresas.</p>
           </article>
           <article class="card">
             <h3 class="card-title">Inglês Nível B2 (Intermediário-Avançado)</h3>
-            <p class="card-text">Casa de Cultura Britânica (UFC). Leitura técnica, domínio de ferramentas internacionais e comunicação profissional.</p>
+            <p class="meta">Casa de Cultura Britânica (UFC)</p>
+            <p class="card-text">Leitura técnica fluida, domínio de ferramentas internacionais de dados e IA e comunicação profissional.</p>
           </article>
         </div>
       </div>
+
+      <div class="block">
+        <aside class="cta-banner">
+          <div class="cta-banner-text">
+            <h2 class="cta-banner-title">Quer ver esses resultados aplicados na prática?</h2>
+            <p>Explore os 6 cases reais de substituição de planilhas, conciliação automática, análise de margem e IA aplicada.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <button class="btn btn-primary" type="button" data-goto-tab="engenharia">
+              Ver Cases e Soluções
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+            <a class="btn btn-ghost" href="#formulario" data-goto-form>Falar sobre meu negócio</a>
+          </div>
+        </aside>
+      </div>
     </section>
 
-    <!-- Aba 2: Engenharia e Cases -->
+    <!-- Aba 2: Sobre mim -->
+    <section class="tabpanel" role="tabpanel" id="panel-sobre-mim" aria-labelledby="tab-sobre-mim" tabindex="0" hidden>
+      <div class="block">
+        <div class="about-header">
+          <div>
+            <h2 class="section-title">Cauã de Alencar Amorim</h2>
+            <p class="about-subtitle">De dentro da operação à consultoria orientada a resultado.</p>
+          </div>
+          <ul class="about-badges" aria-label="Resumo de perfil">
+            <li class="tag">Fortaleza, CE</li>
+            <li class="tag tag-amber">Finanças, Contabilidade e Tech</li>
+            <li class="tag tag-cyan">Foco em Resultado Mensurável</li>
+          </ul>
+        </div>
+        <div class="about-story">
+          <p class="lead-text">Nascido em Fortaleza e com 20 anos, construí minha base profissional dentro da rotina real das empresas. Antes de atuar diretamente como consultor, passei pela gestão diária de e-commerce, pela auditoria financeira de alto volume, pela contabilidade e pela criação de um negócio do zero.</p>
+          <p class="lead-text">Foi na consultoria empresarial que me encontrei. Percebi que unir base contábil e financeira com tecnologia gera efeitos práticos fortes e imediatos dentro de uma empresa. Meu foco é <strong>totalmente no resultado</strong>: não me prendo a uma única área ou ferramenta. Se o caminho para destravar o negócio exigir reorganização financeira, ajuste de processos ou automação com IA, é isso que vamos construir juntos.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2 class="section-title">Da prática empreendedora ao que me move hoje</h2>
+        <div class="grid-2">
+          <article class="card">
+            <span class="card-index">01 - EMPREENDER NA PRÁTICA</span>
+            <h3 class="card-title">A escola prática da Vuou</h3>
+            <p class="card-text">Na Vuou Passagens Aéreas e Viagens aprendi gestão na prática, sem teoria distante. Fundei a empresa do zero ao lado do meu sócio e toquei operação, margem e estratégia até consolidá-la como agência reconhecida oficialmente.</p>
+            <p class="card-text">Esse ciclo também me permitiu viajar, explorar e conhecer o Brasil por diferentes perspectivas, ampliando minha leitura de mercado e de pessoas. Hoje direciono meu foco principal à consultoria para multiplicar esse impacto em mais empresas, mantendo atuação ativa e estratégica no ramo.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-index card-index-cyan">02 - MOTIVAÇÃO E ENTREGA</span>
+            <h3 class="card-title">O que me move e como meço entrega</h3>
+            <ul class="feature-list feature-list-cyan">
+              <li><strong>Dedicação real ao problema:</strong> Tempo investido para entender o modelo do negócio por dentro antes de propor mudanças.</li>
+              <li><strong>Visão integrada:</strong> Conhecimento financeiro, contábil e tecnológico trabalhando juntos na mesma entrega.</li>
+              <li><strong>Resultado mensurável:</strong> Sucesso medido em dinheiro preservado no caixa, horas devolvidas à equipe e indicadores claros para decidir.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="block">
+        <aside class="cta-banner">
+          <div class="cta-banner-text">
+            <h2 class="cta-banner-title">Quer conversar sobre o seu negócio ou um projeto específico?</h2>
+            <p>Me conte o cenário atual da sua operação e avaliamos juntos onde existem ganhos reais e mensuráveis.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a class="btn btn-primary" href="https://wa.me/5585986978352?text=Ol%C3%A1%2C%20Cau%C3%A3!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+              Conversar no WhatsApp
+            </a>
+            <button class="btn btn-ghost" type="button" data-goto-tab="engenharia">Ver Cases e Soluções</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Aba 3: Cases e Soluções -->
     <section class="tabpanel" role="tabpanel" id="panel-engenharia" aria-labelledby="tab-engenharia" tabindex="0" hidden>
       <div class="block">
-        <aside class="notice">
-          <h2 class="notice-title">Aviso de Privacidade e Sigilo de Dados</h2>
-          <p>Para proteger as informações financeiras e operacionais dos clientes, telas reais e bases de dados não são exibidas publicamente. O funcionamento das soluções pode ser apresentado sob demanda em conversa individual.</p>
+        <aside class="notice notice-flex">
+          <div>
+            <h2 class="notice-title">Privacidade e Sigilo de Dados dos Clientes</h2>
+            <p>Para proteger informações financeiras e operacionais reais, telas internas e bases de dados não são expostas publicamente. O funcionamento de cada solução pode ser demonstrado ao vivo em conversa individual.</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="#formulario" data-goto-form data-motivo="Automação de Processos, BI e Soluções com IA Aplicada" data-assunto="Gostaria de agendar uma demonstração das soluções.">
+            Agendar demonstração
+          </a>
         </aside>
       </div>
 
       <div class="block">
-        <h2 class="section-title">Soluções Desenvolvidas na Prática</h2>
-        <div class="grid-2">
-          <article class="card case">
-            <span class="card-index">01</span>
+        <div class="section-head">
+          <h2 class="section-title">Soluções Desenvolvidas na Prática</h2>
+          <div class="filter-bar" role="group" aria-label="Filtrar soluções por área">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Todas (6)</button>
+            <button class="filter-btn" type="button" data-filter="financas" aria-pressed="false">Finanças e Margem</button>
+            <button class="filter-btn" type="button" data-filter="automacao" aria-pressed="false">Automação e BI</button>
+            <button class="filter-btn" type="button" data-filter="ia" aria-pressed="false">IA Aplicada</button>
+          </div>
+        </div>
+
+        <div class="grid-2" id="cases-grid">
+          <article class="card case" data-category="financas automacao">
+            <div class="case-top">
+              <span class="card-index">01</span>
+              <span class="case-tag">Finanças e BI</span>
+            </div>
             <h3 class="card-title">Controle de Caixa Visual (Substituição de Planilhas de +20.000 Linhas)</h3>
             <p class="case-row"><span class="case-label case-problem">Problema</span>Gestores precisavam encarar planilhas gigantescas e confusas para tentar descobrir onde havia erros ou gastos fora do padrão.</p>
-            <p class="case-row"><span class="case-label case-solution">Solução</span>Ferramenta organizada lançamento a lançamento que mostra visualmente onde estão os gargalos do caixa, permitindo identificar e corrigir desvios em segundos.</p>
+            <p class="case-row"><span class="case-label case-solution">Solução</span>Ferramenta organizada lançamento a lançamento que mostra visualmente onde estão os gargalos do caixa.</p>
+            <p class="case-row"><span class="case-label case-impact">Efeito prático</span>Substituição de planilhas de +20.000 linhas e identificação de desvios em segundos.</p>
+            <div class="card-footer">
+              <a class="inline-cta" href="#formulario" data-goto-form data-motivo="Diagnóstico Financeiro e Estruturação" data-assunto="Tenho interesse em organizar meu controle de caixa e sair de planilhas grandes.">
+                Quero algo parecido
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+            </div>
           </article>
-          <article class="card case">
-            <span class="card-index card-index-cyan">02</span>
+
+          <article class="card case" data-category="financas automacao">
+            <div class="case-top">
+              <span class="card-index card-index-cyan">02</span>
+              <span class="case-tag case-tag-cyan">Automação Financeira</span>
+            </div>
             <h3 class="card-title">Fluxo de Caixa Automático Direto do Extrato</h3>
             <p class="case-row"><span class="case-label case-problem">Problema</span>Tempo excessivo gasto classificando manualmente cada entrada e saída do extrato bancário para fechar o caixa.</p>
-            <p class="case-row"><span class="case-label case-solution">Solução</span>Automação que lê o extrato bancário, organiza os lançamentos e monta o Demonstrativo de Fluxo de Caixa (DFC) pronto para análise.</p>
+            <p class="case-row"><span class="case-label case-solution">Solução</span>Automação que lê o extrato bancário, organiza os lançamentos e monta o Demonstrativo de Fluxo de Caixa (DFC).</p>
+            <p class="case-row"><span class="case-label case-impact">Efeito prático</span>Eliminação da triagem manual de extratos e fechamento de DFC pronto para decisão.</p>
+            <div class="card-footer">
+              <a class="inline-cta inline-cta-cyan" href="#formulario" data-goto-form data-motivo="Automação de Processos, BI e Soluções com IA Aplicada" data-assunto="Quero automatizar a leitura de extratos e montagem do Fluxo de Caixa.">
+                Quero algo parecido
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+            </div>
           </article>
-          <article class="card case">
-            <span class="card-index card-index-cyan">03</span>
+
+          <article class="card case" data-category="ia">
+            <div class="case-top">
+              <span class="card-index card-index-cyan">03</span>
+              <span class="case-tag case-tag-cyan">Machine Learning</span>
+            </div>
             <h3 class="card-title">IA para Qualidade de Atendimento e Tempo de Espera (Clínica de Imagem)</h3>
             <p class="case-row"><span class="case-label case-problem">Problema</span>Dificuldade em enxergar falhas subjetivas no atendimento e entender por que os pacientes esperavam tanto.</p>
-            <p class="case-row"><span class="case-label case-solution">Solução</span>Painel de indicadores integrado a um modelo validado de Machine Learning que identificou falhas de atendimento e revelou um gargalo crítico de tempo de espera muito acima da média em uma clínica de diagnóstico por imagem.</p>
+            <p class="case-row"><span class="case-label case-solution">Solução</span>Painel de indicadores integrado a um modelo validado de Machine Learning para monitorar atendimento e filas em uma clínica de diagnóstico por imagem.</p>
+            <p class="case-row"><span class="case-label case-impact">Efeito prático</span>Diagnóstico objetivo de falhas no atendimento e exposição de gargalo crítico de espera muito acima da média.</p>
+            <div class="card-footer">
+              <a class="inline-cta inline-cta-cyan" href="#formulario" data-goto-form data-motivo="Automação de Processos, BI e Soluções com IA Aplicada" data-assunto="Gostaria de conversar sobre uso de IA e indicadores para qualidade e gargalos de atendimento.">
+                Quero algo parecido
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+            </div>
           </article>
-          <article class="card case">
-            <span class="card-index">04</span>
+
+          <article class="card case" data-category="financas">
+            <div class="case-top">
+              <span class="card-index">04</span>
+              <span class="case-tag">Margem e Delivery</span>
+            </div>
             <h3 class="card-title">Auditor de Lucro em Promoções de Delivery (99Food)</h3>
-            <p class="case-row"><span class="case-label case-problem">Problema</span>Cupons e campanhas promocionais aumentavam os pedidos, mas escondiam prejuízos na margem final.</p>
-            <p class="case-row"><span class="case-label case-solution">Solução</span>Automação que calcula o impacto real de cada promoção na 99Food sobre o lucro da operação, apontando exatamente quais cupons dão prejuízo.</p>
+            <p class="case-row"><span class="case-label case-problem">Problema</span>Cupons e campanhas promocionais aumentavam o volume de pedidos, mas escondiam prejuízos na margem final.</p>
+            <p class="case-row"><span class="case-label case-solution">Solução</span>Automação que calcula o impacto real de cada promoção na 99Food sobre a margem líquida da operação.</p>
+            <p class="case-row"><span class="case-label case-impact">Efeito prático</span>Apontamento exato de quais cupons dão prejuízo, evitando vender mais perdendo dinheiro.</p>
+            <div class="card-footer">
+              <a class="inline-cta" href="#formulario" data-goto-form data-motivo="Diagnóstico Financeiro e Estruturação" data-assunto="Quero auditar a margem real de promoções e canais de venda.">
+                Quero algo parecido
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+            </div>
           </article>
-          <article class="card case">
-            <span class="card-index card-index-cyan">05</span>
+
+          <article class="card case" data-category="automacao">
+            <div class="case-top">
+              <span class="card-index card-index-cyan">05</span>
+              <span class="case-tag case-tag-cyan">API, BI e Scraping</span>
+            </div>
             <h3 class="card-title">Integração de Sistemas Comerciais em Tempo Real e Estoque Automático</h3>
             <p class="case-row"><span class="case-label case-problem">Problema</span>Atraso na atualização dos números comerciais e divergências constantes entre o estoque físico e o sistema.</p>
-            <p class="case-row"><span class="case-label case-solution">Solução</span>Integração de API de sistemas comerciais para geração de painéis de Business Intelligence que atualizam dados em tempo real, combinada a rotinas de scraping que realizam a conciliação de estoque automaticamente.</p>
+            <p class="case-row"><span class="case-label case-solution">Solução</span>Integração via API de sistemas comerciais para painéis de BI em tempo real combinada a rotinas de scraping para conciliar estoque.</p>
+            <p class="case-row"><span class="case-label case-impact">Efeito prático</span>Números comerciais atualizados em tempo real e conciliação automática entre estoque físico e sistema.</p>
+            <div class="card-footer">
+              <a class="inline-cta inline-cta-cyan" href="#formulario" data-goto-form data-motivo="Automação de Processos, BI e Soluções com IA Aplicada" data-assunto="Preciso integrar sistemas comerciais em BI e automatizar a conferência de estoque.">
+                Quero algo parecido
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+            </div>
           </article>
-          <article class="card case">
-            <span class="card-index card-index-cyan">06</span>
+
+          <article class="card case" data-category="ia automacao">
+            <div class="case-top">
+              <span class="card-index card-index-cyan">06</span>
+              <span class="case-tag case-tag-cyan">IA e Relatórios</span>
+            </div>
             <h3 class="card-title">Automação de Relatórios e Apresentações com IA</h3>
             <p class="case-row"><span class="case-label case-problem">Problema</span>Horas perdidas pela equipe cruzando planilhas para montar gráficos e apresentações de resultados.</p>
-            <p class="case-row"><span class="case-label case-solution">Solução</span>Uso avançado de IA com sistema de conferência automática de dados para transformar horas de montagem manual de relatórios e apresentações em poucos minutos.</p>
+            <p class="case-row"><span class="case-label case-solution">Solução</span>Uso avançado de IA com sistema de conferência automática de dados para gerar análises e apresentações gerenciais.</p>
+            <p class="case-row"><span class="case-label case-impact">Efeito prático</span>Redução de horas de montagem manual para poucos minutos, com checagem dos números antes da entrega.</p>
+            <div class="card-footer">
+              <a class="inline-cta inline-cta-cyan" href="#formulario" data-goto-form data-motivo="Automação de Processos, BI e Soluções com IA Aplicada" data-assunto="Quero automatizar relatórios gerenciais e apresentações com IA.">
+                Quero algo parecido
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+            </div>
           </article>
         </div>
+      </div>
+
+      <div class="block">
+        <aside class="cta-banner">
+          <div class="cta-banner-text">
+            <h2 class="cta-banner-title">Tem uma planilha pesada ou um processo manual travando sua equipe?</h2>
+            <p>Conte qual é o cenário atual e avaliamos juntos o caminho mais simples e viável para resolver.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a class="btn btn-primary" href="https://wa.me/5585986978352?text=Ol%C3%A1%2C%20Cau%C3%A3!%20Vi%20seus%20cases%20no%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+              Conversar no WhatsApp
+            </a>
+            <a class="btn btn-ghost" href="#formulario" data-goto-form data-motivo="Automação de Processos, BI e Soluções com IA Aplicada">Solicitar diagnóstico</a>
+          </div>
+        </aside>
       </div>
     </section>
 
     <!-- Aba 3: Trajetória -->
     <section class="tabpanel" role="tabpanel" id="panel-trajetoria" aria-labelledby="tab-trajetoria" tabindex="0" hidden>
-      <div class="timeline">
-        <article class="card timeline-item">
-          <h2 class="card-title">Consultor Empresarial <span class="pipe" aria-hidden="true">|</span> Liberdata Consultoria</h2>
-          <p class="meta">Período: Junho de 2026 até o presente</p>
-          <ul class="bullet-list">
-            <li>Resolução de problemas financeiros e operacionais sob medida para cada cliente, com foco em organização de fluxo de caixa, automação de rotinas e desenvolvimento de soluções inteligentes personalizadas.</li>
-          </ul>
-        </article>
-        <article class="card timeline-item">
-          <h2 class="card-title">Co-fundador e Apoio Estratégico <span class="pipe" aria-hidden="true">|</span> Vuou Passagens Aéreas e Viagens LTDA</h2>
-          <p class="meta">Período: Janeiro de 2025 até o presente</p>
-          <ul class="bullet-list">
-            <li>Estruturação da agência desde a concepção até a formalização, análise de viabilidade e margem em emissões e milhas, além de suporte estratégico contínuo à operação.</li>
-          </ul>
-        </article>
-        <article class="card timeline-item">
-          <h2 class="card-title">Auditor Financeiro <span class="pipe" aria-hidden="true">|</span> Coco Bambu Restaurante</h2>
-          <p class="meta">Período: 2025 até Março de 2026</p>
-          <ul class="bullet-list">
-            <li>Conferência e auditoria diária de mais de 300 notas fiscais, ordens de pagamento, conciliações bancárias e tributos (DAM, DARE, GRU e DACTE), evitando pagamentos indevidos.</li>
-            <li>Criação de automações em Excel que padronizaram processos e reduziram o tempo operacional de conferência da equipe.</li>
-          </ul>
-        </article>
-        <article class="card timeline-item">
-          <h2 class="card-title">Analista de Operações de E-commerce <span class="pipe" aria-hidden="true">|</span> Zelo Icommerce</h2>
-          <p class="meta">Período: 2024 até 2025</p>
-          <ul class="bullet-list">
-            <li>Gestão da operação diária de e-commerce, acompanhamento de indicadores de vendas, controle integrado de estoque (Bling e Amazon Seller) e organização de controles financeiros internos.</li>
-          </ul>
-        </article>
+      <div class="block">
+        <h2 class="section-title">Experiência Profissional</h2>
+        <div class="timeline">
+          <article class="card timeline-item">
+            <h3 class="card-title">Consultor Empresarial <span class="pipe" aria-hidden="true">|</span> Liberdata Consultoria</h3>
+            <p class="meta">Junho de 2026 até o presente</p>
+            <ul class="bullet-list">
+              <li>Resolução de problemas financeiros e operacionais sob medida para cada cliente, com foco em organização de fluxo de caixa, automação de rotinas e desenvolvimento de soluções inteligentes personalizadas.</li>
+            </ul>
+            <ul class="skill-chips" aria-label="Competências aplicadas">
+              <li>Diagnóstico Financeiro</li>
+              <li>Fluxo de Caixa</li>
+              <li>BI e Automação</li>
+              <li>IA Aplicada</li>
+            </ul>
+          </article>
+
+          <article class="card timeline-item">
+            <h3 class="card-title">Co-fundador e Apoio Estratégico <span class="pipe" aria-hidden="true">|</span> Vuou Passagens Aéreas e Viagens LTDA</h3>
+            <p class="meta">Janeiro de 2025 até o presente | <a class="link" href="https://souvuou.com.br" target="_blank" rel="noopener noreferrer">souvuou.com.br</a></p>
+            <ul class="bullet-list">
+              <li>Estruturação da agência desde a concepção até a formalização (credenciada pelo Cadastur), análise de viabilidade e margem em emissões e gestão de milhas, além de suporte estratégico contínuo à operação.</li>
+            </ul>
+            <ul class="skill-chips" aria-label="Competências aplicadas">
+              <li>Estruturação de Negócio</li>
+              <li>Análise de Margem</li>
+              <li>Viabilidade Financeira</li>
+              <li>Estratégia</li>
+            </ul>
+          </article>
+
+          <article class="card timeline-item">
+            <h3 class="card-title">Auditor Financeiro <span class="pipe" aria-hidden="true">|</span> Coco Bambu Restaurante</h3>
+            <p class="meta">2025 até Março de 2026</p>
+            <ul class="bullet-list">
+              <li>Conferência e auditoria diária de <strong>mais de 300 notas fiscais</strong>, ordens de pagamento, conciliações bancárias e tributos (DAM, DARE, GRU e DACTE), evitando pagamentos indevidos.</li>
+              <li>Criação de automações em Excel que padronizaram processos e reduziram o tempo operacional de conferência da equipe.</li>
+            </ul>
+            <ul class="skill-chips" aria-label="Competências aplicadas">
+              <li>+300 NFs/dia</li>
+              <li>Auditoria Fiscal</li>
+              <li>Conciliação Bancária</li>
+              <li>Automação em Excel</li>
+            </ul>
+          </article>
+
+          <article class="card timeline-item">
+            <h3 class="card-title">Analista de Operações de E-commerce <span class="pipe" aria-hidden="true">|</span> Zelo Icommerce</h3>
+            <p class="meta">2024 até 2025</p>
+            <ul class="bullet-list">
+              <li>Gestão da operação diária de e-commerce, acompanhamento de indicadores de vendas, controle integrado de estoque (Bling e Amazon Seller) e organização de controles financeiros internos.</li>
+            </ul>
+            <ul class="skill-chips" aria-label="Competências aplicadas">
+              <li>Operação E-commerce</li>
+              <li>Bling e Amazon Seller</li>
+              <li>Controle de Estoque</li>
+              <li>Indicadores de Vendas</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="block">
+        <aside class="cta-banner">
+          <div class="cta-banner-text">
+            <h2 class="cta-banner-title">Procurando apoio em consultoria, dados ou projetos estratégicos?</h2>
+            <p>Atuação combinando base contábil (UFC), auditoria de alto volume e construção prática de automações.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <button class="btn btn-ghost" type="button" data-goto-tab="engenharia">Ver cases práticos</button>
+            <a class="btn btn-primary" href="#formulario" data-goto-form data-motivo="Outro Assunto">Entrar em contato</a>
+          </div>
+        </aside>
       </div>
     </section>
 
     <!-- Aba 4: Contato -->
     <section class="tabpanel" role="tabpanel" id="panel-contato" aria-labelledby="tab-contato" tabindex="0" hidden>
       <div class="block">
-        <h2 class="contact-lead">Quer organizar o financeiro da sua empresa, automatizar rotinas ou conversar sobre um projeto? Escolha a opção mais rápida abaixo. Atendimento remoto para todo o Brasil e presencial em Fortaleza, CE.</h2>
+        <h2 class="contact-lead">Quer organizar o financeiro da sua empresa, automatizar rotinas ou conversar sobre um projeto? Escolha o canal mais rápido abaixo.</h2>
+        <p class="contact-sub">Atendimento remoto para todo o Brasil e presencial em Fortaleza, CE.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://wa.me/5585986978352?text=Ol%C3%A1%2C%20Cau%C3%A3!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">
             <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
@@ -298,7 +623,7 @@
             <svg class="channel-icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
             <div class="channel-body">
               <span class="channel-label">WhatsApp</span>
-              <span class="channel-value" id="copy-whatsapp">(85) 98697-8352</span>
+              <a class="channel-value link" id="copy-whatsapp" href="https://wa.me/5585986978352?text=Ol%C3%A1%2C%20Cau%C3%A3!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">(85) 98697-8352</a>
             </div>
             <button class="copy-btn" type="button" data-copy="(85) 98697-8352" data-copy-label="WhatsApp" aria-label="Copiar número de WhatsApp">
               <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
@@ -323,15 +648,16 @@
 
       <div class="block">
         <h2 class="section-title">Formulário Rápido</h2>
+        <p class="form-intro">Preencha os campos abaixo para montar automaticamente uma mensagem organizada e abrir a conversa direto no WhatsApp.</p>
         <form class="card form" id="formulario" novalidate>
           <div class="field">
             <label for="f-nome">Seu Nome ou Empresa</label>
-            <input type="text" id="f-nome" name="nome" autocomplete="name" required aria-describedby="e-nome" />
+            <input type="text" id="f-nome" name="nome" autocomplete="name" placeholder="Ex.: Maria Silva - Loja Exemplo" required aria-describedby="e-nome" />
             <p class="error" id="e-nome" role="alert"></p>
           </div>
           <div class="field">
             <label for="f-contato">WhatsApp ou E-mail para retorno</label>
-            <input type="text" id="f-contato" name="contato" autocomplete="email" required aria-describedby="e-contato" />
+            <input type="text" id="f-contato" name="contato" autocomplete="email" placeholder="(85) 99999-9999 ou seuemail@empresa.com" required aria-describedby="e-contato" />
             <p class="error" id="e-contato" role="alert"></p>
           </div>
           <div class="field">
@@ -346,7 +672,7 @@
           </div>
           <div class="field">
             <label for="f-mensagem">Mensagem <span class="optional">(Opcional)</span></label>
-            <textarea id="f-mensagem" name="mensagem" rows="4"></textarea>
+            <textarea id="f-mensagem" name="mensagem" rows="4" placeholder="Conte brevemente qual rotina, planilha ou gargalo financeiro você gostaria de resolver."></textarea>
           </div>
           <button class="btn btn-primary btn-block" type="submit">
             <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
@@ -359,8 +685,19 @@
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>© 2026 Cauã Amorim</p>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-name">Cauã Amorim</span>
+        <span class="footer-note">Fortaleza, CE | Remoto para todo o Brasil</span>
+      </div>
+      <nav class="footer-links" aria-label="Links rápidos">
+        <a href="#visao-geral" data-goto-tab="visao-geral">Visão Geral</a>
+        <a href="#sobre-mim" data-goto-tab="sobre-mim">Sobre mim</a>
+        <a href="#engenharia" data-goto-tab="engenharia">Cases e Soluções</a>
+        <a href="#trajetoria" data-goto-tab="trajetoria">Trajetória</a>
+        <a href="#contato" data-goto-tab="contato">Contato</a>
+      </nav>
+      <p class="footer-copy">© 2026 Cauã Amorim</p>
     </div>
   </footer>
 

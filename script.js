@@ -1,22 +1,26 @@
 /* ==========================================================================
-   Cauã Amorim - Proposta de site (página única)
+   Cauã Amorim - Site V3 (página única)
    JavaScript puro, sem dependências.
    ========================================================================== */
+
+/* Pixel da Meta: com o valor vazio nada é carregado. Para ativar, colocar o ID do Pixel entre as aspas. */
+const META_PIXEL_ID = '';
+
 (function () {
   'use strict';
 
-  var WA_NUMBER = '5585986978352';
-  /* Origem do contato: ?origem=instagram acrescenta a marca na mensagem do WhatsApp (sem coleta de dados) */
-  var ORIGEM = (function () {
-    var m = /[?&]origem=([^&#]*)/.exec(location.search || '');
-    if (!m) return '';
-    var v;
-    try { v = decodeURIComponent(m[1]); } catch (e) { return ''; }
-    return v.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
-  })();
-  var GREETING = 'Olá, Cauã! Vim pelo seu site e gostaria de conversar sobre um diagnóstico na minha operação.' +
-    (ORIGEM ? ' (origem: ' + ORIGEM + ')' : '');
-  var THEME_KEY = 'portfolio-theme';
+  /* Configuração em um só lugar: WhatsApp, mensagens por origem e chaves de armazenamento */
+  var CONFIG = {
+    waNumber: '5585986978352',
+    themeKey: 'portfolio-theme',
+    originKey: 'portfolio-origem',
+    messages: {
+      site: 'Olá, Cauã! Vim pelo seu site e gostaria de conversar sobre a minha operação.',
+      instagram: 'Olá, Cauã! Vim pelo seu Instagram e gostaria de conversar sobre a minha operação.',
+      fechamento: 'Olá, Cauã! Vi seu post sobre fechamento atrasado e gostaria de conversar sobre a minha operação.'
+    },
+    originLabels: { instagram: 'Instagram', fechamento: 'post fechamento' }
+  };
 
   /* Links antigos (versão em abas) continuam funcionando */
   var HASH_ALIASES = {
@@ -32,13 +36,73 @@
   function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
   function isFinePointer() { return !!(window.matchMedia && window.matchMedia('(pointer: fine)').matches); }
   function prefersReducedMotion() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
-  function waUrl(text) { return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text); }
+  function waUrl(text) { return 'https://wa.me/' + CONFIG.waNumber + '?text=' + encodeURIComponent(text); }
 
-  if (ORIGEM) {
-    Array.prototype.forEach.call(document.querySelectorAll('a[href^="https://wa.me/' + WA_NUMBER + '?text="]'), function (a) {
-      a.setAttribute('href', waUrl(GREETING));
-    });
+  /* ---------- Origem do contato (UTM) ----------
+     Lê utm_source e utm_campaign da URL, guarda na sessão e escolhe a mensagem do WhatsApp.
+     Prioridade: campanha "fechamento", depois origem "instagram", senão a mensagem padrão. */
+  function cleanParam(value) {
+    return String(value || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
   }
+
+  var origin = (function () {
+    var found = { source: '', campaign: '' };
+    try {
+      var params = new URLSearchParams(location.search);
+      /* "origem" é o parâmetro das versões anteriores e segue valendo como utm_source */
+      found.source = cleanParam(params.get('utm_source') || params.get('origem'));
+      found.campaign = cleanParam(params.get('utm_campaign'));
+    } catch (e) { /* URL sem parâmetros legíveis */ }
+
+    if (found.source || found.campaign) {
+      try { sessionStorage.setItem(CONFIG.originKey, JSON.stringify(found)); } catch (e) { /* armazenamento indisponível */ }
+      return found;
+    }
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(CONFIG.originKey) || 'null');
+      if (saved) return { source: cleanParam(saved.source), campaign: cleanParam(saved.campaign) };
+    } catch (e) { /* armazenamento indisponível */ }
+    return found;
+  })();
+
+  var originType = origin.campaign === 'fechamento' ? 'fechamento' : (origin.source === 'instagram' ? 'instagram' : 'site');
+  var GREETING = CONFIG.messages[originType];
+  /* Linha extra do formulário quando há UTM: "Origem: Instagram", "Origem: post fechamento" ou o valor recebido */
+  var ORIGIN_LABEL = CONFIG.originLabels[originType] || origin.source || origin.campaign;
+
+  /* Todos os links de WhatsApp da página passam a usar a mensagem da origem.
+     Links com data-wa-custom (botão da calculadora) montam a própria mensagem e ficam de fora */
+  $$('a[href^="https://wa.me/"]:not([data-wa-custom])').forEach(function (a) { a.setAttribute('href', waUrl(GREETING)); });
+
+  /* ---------- Pixel da Meta (desligado enquanto META_PIXEL_ID estiver vazio) ---------- */
+  function loadMetaPixel(id) {
+    if (!id || window.fbq) return;
+    var fbq = window.fbq = function () {
+      if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+      else fbq.queue.push(arguments);
+    };
+    if (!window._fbq) window._fbq = fbq;
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = '2.0';
+    fbq.queue = [];
+    var tag = doc.createElement('script');
+    tag.async = true;
+    tag.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    doc.head.appendChild(tag);
+    fbq('init', id);
+    fbq('track', 'PageView');
+  }
+  loadMetaPixel(META_PIXEL_ID);
+
+  /* Evento de contato: só dispara se o Pixel existir. Vale para cliques em wa.me e envios do formulário.
+     A consulta é feita no clique, então vale também para o href que a calculadora atualiza ao vivo */
+  function trackContact() {
+    if (typeof window.fbq === 'function') window.fbq('track', 'Contact');
+  }
+  doc.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a[href^="https://wa.me/"], a[data-wa-custom]')) trackContact();
+  });
 
   var finePointer = isFinePointer();
   var reduceMotion = prefersReducedMotion();
@@ -64,7 +128,7 @@
     if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#F8FAFC' : '#09090B');
     if (themeBtn) themeBtn.setAttribute('aria-pressed', String(theme === 'light'));
     if (save) {
-      try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* armazenamento indisponível */ }
+      try { localStorage.setItem(CONFIG.themeKey, theme); } catch (e) { /* armazenamento indisponível */ }
     }
   }
   applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark', false);
@@ -272,10 +336,10 @@
       else l.removeAttribute('aria-current');
     });
 
-    /* Foto do hero com leve profundidade enquanto o topo está visível */
-    if (photoFrame && !reduceMotion && y < window.innerHeight * 1.4) {
-      photoFrame.style.setProperty('--py', clamp(y * 0.07, 0, 70).toFixed(1) + 'px');
-      photoFrame.style.setProperty('--zoom', (1.04 + clamp(y * 0.00022, 0, 0.12)).toFixed(4));
+    /* Foto grande do hero com leve profundidade enquanto o topo está visível (no celular ela é só um avatar fixo) */
+    if (photoFrame && !reduceMotion && window.innerWidth >= 768 && y < window.innerHeight * 1.4) {
+      photoFrame.style.setProperty('--py', clamp(y * 0.05, 0, 50).toFixed(1) + 'px');
+      photoFrame.style.setProperty('--zoom', (1.03 + clamp(y * 0.00018, 0, 0.1)).toFixed(4));
     }
 
     /* Linha do tempo: a barra preenche e os marcadores acendem conforme a leitura */
@@ -299,6 +363,47 @@
   window.addEventListener('scroll', requestTick, { passive: true });
   window.addEventListener('resize', requestTick);
   onScroll();
+
+  /* ---------- Marca da barra no celular ----------
+     Abaixo de 768px a identidade do hero (foto e nome) já está no topo. Enquanto ela está à vista, a marca da barra
+     fica escondida (CSS) e, escondida, sai da ordem de tabulação e da leitura de tela. Quando o hero sai da tela,
+     a marca surge com fade. Sem IntersectionObserver a marca fica sempre visível. */
+  (function initBrandOnScroll() {
+    var brand = topbar ? $('.brand', topbar) : null;
+    var heroId = $('.hero-id');
+    var heroPhoto = $('.photo');
+    if (!topbar || !brand) return;
+    if (!('IntersectionObserver' in window) || !heroId || !heroPhoto) {
+      topbar.classList.add('is-brand-visible');
+      return;
+    }
+
+    var phone = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+    var seen = [false, false];
+    var visible = false;
+
+    function apply() {
+      topbar.classList.toggle('is-brand-visible', visible);
+      if (!visible && phone && phone.matches) {
+        if (doc.activeElement === brand) brand.blur();
+        brand.setAttribute('aria-hidden', 'true');
+      } else {
+        brand.removeAttribute('aria-hidden');
+      }
+    }
+
+    /* A barra é fixa e cobre o topo da tela: o hero só conta como fora da vista depois de passar por baixo dela */
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { seen[en.target === heroId ? 0 : 1] = en.isIntersecting; });
+      visible = !(seen[0] || seen[1]);
+      apply();
+    }, { rootMargin: '-' + Math.round(topbar.getBoundingClientRect().height) + 'px 0px 0px 0px' });
+    observer.observe(heroId);
+    observer.observe(heroPhoto);
+
+    if (phone && phone.addEventListener) phone.addEventListener('change', apply);
+    apply();
+  })();
 
   /* ---------- Formulário: referências usadas pelos botões de contato ---------- */
   var form = $('#formulario');
@@ -353,10 +458,13 @@
     return y;
   }
 
+  /* Nas seções, pula quase todo o respiro do topo para o título chegar logo abaixo da barra */
   function anchorY(id) {
     if (id === 'topo') return 0;
     var el = doc.getElementById(id);
-    return el ? Math.max(0, docTop(el) - scrollOffset()) : null;
+    if (!el) return null;
+    var skip = el.classList.contains('section') ? Math.max(0, parseFloat(window.getComputedStyle(el).paddingTop) - 32) : 0;
+    return Math.max(0, docTop(el) + skip - scrollOffset());
   }
 
   function resolveAlias(id) { return HASH_ALIASES[id] || id; }
@@ -494,7 +602,7 @@
 
   /* ---------- Filtro das aplicações ---------- */
   var filterBtns = $$('.filter-btn');
-  var appCards = $$('.app-card');
+  var appCards = $$('.case-card');
 
   function setFilter(key, animate) {
     var order = 0;
@@ -527,7 +635,7 @@
     });
   });
   var allBtn = $('.filter-btn[data-filter="all"]');
-  if (allBtn) allBtn.textContent = 'Todas (' + appCards.length + ')';
+  if (allBtn) allBtn.textContent = 'Todas';
   $$('[data-apply-filter]').forEach(function (a) {
     a.addEventListener('click', function () { setFilter(a.getAttribute('data-apply-filter'), false); });
   });
@@ -563,8 +671,8 @@
         var p = photo.getBoundingClientRect();
         var nx = clamp((event.clientX - (p.left + p.width / 2)) / (window.innerWidth / 2), -1, 1);
         var ny = clamp((event.clientY - (p.top + p.height / 2)) / (window.innerHeight / 2), -1, 1);
-        photoFrame.style.setProperty('--rx', (-ny * 5).toFixed(2) + 'deg');
-        photoFrame.style.setProperty('--ry', (nx * 6).toFixed(2) + 'deg');
+        photoFrame.style.setProperty('--rx', (-ny * 3).toFixed(2) + 'deg');
+        photoFrame.style.setProperty('--ry', (nx * 4).toFixed(2) + 'deg');
       }
     }, { passive: true });
 
@@ -596,8 +704,8 @@
     $$('.btn:not(.btn-block)').forEach(function (btn) {
       btn.addEventListener('pointermove', function (event) {
         var rect = btn.getBoundingClientRect();
-        var dx = (event.clientX - (rect.left + rect.width / 2)) * 0.16;
-        var dy = (event.clientY - (rect.top + rect.height / 2)) * 0.22;
+        var dx = (event.clientX - (rect.left + rect.width / 2)) * 0.1;
+        var dy = (event.clientY - (rect.top + rect.height / 2)) * 0.14;
         btn.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
       });
       btn.addEventListener('pointerleave', function () { btn.style.transform = ''; });
@@ -651,8 +759,9 @@
     var linhas = [GREETING, ''];
     linhas.push('Nome ou empresa: ' + fNome.value.trim());
     if (fContato.value.trim()) linhas.push('Retorno: ' + fContato.value.trim());
-    linhas.push('Motivo: ' + fMotivo.value);
+    linhas.push('Interesse: ' + fMotivo.value);
     if (fMsg.value.trim()) linhas.push('Mensagem: ' + fMsg.value.trim());
+    if (ORIGIN_LABEL) linhas.push('Origem: ' + ORIGIN_LABEL);
     return linhas.join('\n');
   }
 
@@ -671,7 +780,7 @@
     open.href = url;
     open.target = '_blank';
     open.rel = 'noopener noreferrer';
-    open.textContent = 'Abrir WhatsApp novamente';
+    open.textContent = 'Abrir o WhatsApp';
 
     var copy = doc.createElement('button');
     copy.type = 'button';
@@ -712,7 +821,7 @@
       } else clearError(fContato);
 
       if (!fMotivo.value) {
-        setError(fMotivo, 'Selecione o motivo do contato.');
+        setError(fMotivo, 'Escolha o que você procura.');
         firstInvalid = firstInvalid || fMotivo;
       } else clearError(fMotivo);
 
@@ -724,6 +833,7 @@
       var message = buildMessage();
       var url = waUrl(message);
       showFeedback(message, url);
+      trackContact();
 
       if (isFinePointer()) {
         var win = window.open(url, '_blank', 'noopener');
@@ -734,6 +844,134 @@
       }
     });
   }
+
+  /* ---------- Calculadora da janela cega ----------
+     N = (30 - dia do erro) + dia do fechamento, com meses de 30 dias. S = o menor valor entre 7 e N.
+     O resultado, a linha do tempo (variáveis --e, --n e --s) e o link do WhatsApp são atualizados a cada ajuste. */
+  (function initBlindWindow() {
+    var panel = $('#janela-cega');
+    var rErro = $('#jc-erro');
+    var rFecha = $('#jc-fecha');
+    var inCusto = $('#jc-custo');
+    var oErro = $('#jc-erro-out');
+    var oFecha = $('#jc-fecha-out');
+    var elN = $('#jc-n');
+    var elUnit = $('#jc-unit');
+    var elS = $('#jc-s');
+    var elValue = $('#jc-value');
+    var elValueN = $('#jc-v-n');
+    var elValueS = $('#jc-v-s');
+    var elCompare = $('#jc-compare');
+    var elCompareShort = $('#jc-compare-short');
+    var elValueRest = $('#jc-v-rest');
+    var chart = $('#jc-chart');
+    var cta = $('#jc-cta');
+    if (!panel || !rErro || !rFecha || !inCusto || !oErro || !oFecha || !elN || !elUnit || !elS ||
+        !elValue || !elValueN || !elValueS || !chart || !cta) return;
+    var costBox = inCusto.parentNode;
+
+    var DAYS_IN_MONTH = 30;
+    var WEEK = 7;
+    var currency = null;
+    try { currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }); } catch (e) { currency = null; }
+
+    function brl(value) {
+      if (currency) return currency.format(value);
+      return 'R$ ' + value.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function dias(n) { return n + (n === 1 ? ' dia' : ' dias'); }
+
+    /* Valor no formato pt-BR: "150", "1.500", "150,50" ou "1.500,50". Entrada inválida devolve null */
+    function parseMoney(raw) {
+      var s = String(raw == null ? '' : raw).replace(/R\$|\s/gi, '');
+      if (!s || !/^[\d.,]+$/.test(s)) return null;
+      var intPart;
+      var decPart = '';
+      var comma = s.indexOf(',');
+      if (comma !== -1) {
+        intPart = s.slice(0, comma);
+        decPart = s.slice(comma + 1);
+        if (/[.,]/.test(decPart)) return null;
+        if (intPart.indexOf('.') !== -1 && !/^\d{1,3}(\.\d{3})+$/.test(intPart)) return null;
+        intPart = intPart.replace(/\./g, '');
+      } else if (s.indexOf('.') !== -1) {
+        if (/^\d{1,3}(\.\d{3})+$/.test(s)) intPart = s.replace(/\./g, '');
+        else if (/^\d+\.\d{1,2}$/.test(s)) { intPart = s.split('.')[0]; decPart = s.split('.')[1]; }
+        else if (/^\d+\.$/.test(s)) intPart = s.slice(0, -1);
+        else return null;
+      } else {
+        intPart = s;
+      }
+      if (!intPart && !decPart) return null;
+      var value = parseFloat((intPart || '0') + (decPart ? '.' + decPart : ''));
+      return isFinite(value) && value >= 0 ? value : null;
+    }
+
+    function readDay(input, fallback) {
+      var v = parseInt(input.value, 10);
+      if (!isFinite(v)) v = fallback;
+      return clamp(v, 1, DAYS_IN_MONTH);
+    }
+
+    /* Parte preenchida do trilho (--p vai de 0 a 1) */
+    function setProgress(input) {
+      var min = Number(input.min) || 1;
+      var max = Number(input.max) || DAYS_IN_MONTH;
+      input.style.setProperty('--p', clamp((Number(input.value) - min) / (max - min), 0, 1).toFixed(4));
+    }
+
+    function render() {
+      var erro = readDay(rErro, 5);
+      var fechamento = readDay(rFecha, 15);
+      var n = (DAYS_IN_MONTH - erro) + fechamento;
+      var s = Math.min(WEEK, n);
+      var rawCusto = inCusto.value.trim();
+      var custo = parseMoney(rawCusto);
+      var invalidCusto = rawCusto !== '' && custo === null;
+
+      /* Custo inválido é ignorado (a linha de valor some) e o campo recebe só um aviso visual, sem texto */
+      if (invalidCusto) inCusto.setAttribute('aria-invalid', 'true'); else inCusto.removeAttribute('aria-invalid');
+      costBox.classList.toggle('is-invalid', invalidCusto);
+
+      oErro.textContent = erro;
+      oFecha.textContent = fechamento;
+      rFecha.setAttribute('aria-valuetext', fechamento + ' do mês seguinte');
+      setProgress(rErro);
+      setProgress(rFecha);
+
+      elN.textContent = n;
+      elUnit.textContent = n === 1 ? 'dia' : 'dias';
+      elS.textContent = dias(s);
+      /* Com janela de até 7 dias a comparação semanal não acrescenta nada: troca pela frase curta e tira a parte "contra até" do valor */
+      var shortGap = n <= WEEK;
+      if (elCompare) elCompare.hidden = shortGap;
+      if (elCompareShort) elCompareShort.hidden = !shortGap;
+      if (elValueRest) elValueRest.hidden = shortGap;
+
+      if (custo !== null && custo > 0 && isFinite(custo * n)) {
+        elValueN.textContent = brl(n * custo);
+        elValueS.textContent = brl(s * custo);
+        elValue.hidden = false;
+      } else {
+        elValue.hidden = true;
+      }
+
+      chart.style.setProperty('--e', erro);
+      chart.style.setProperty('--n', n);
+      chart.style.setProperty('--s', s);
+
+      /* Mensagem própria do botão. Com UTM ativa, ganha a mesma linha "Origem:" do formulário */
+      var message = 'Olá, Cauã! Fiz a conta da janela cega no seu site: um erro no meu negócio pode rodar ' +
+        dias(n) + ' até aparecer no fechamento. Gostaria de conversar sobre a minha operação.';
+      if (ORIGIN_LABEL) message += '\nOrigem: ' + ORIGIN_LABEL;
+      cta.setAttribute('href', waUrl(message));
+    }
+
+    panel.addEventListener('input', render);
+    window.addEventListener('pageshow', render);
+    render();
+  })();
 
   /* ---------- Barra fixa de ação (celular) ---------- */
   var sticky = $('#sticky-cta');

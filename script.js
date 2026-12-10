@@ -25,7 +25,8 @@ const META_PIXEL_ID = '';
   /* Links antigos (versão em abas) continuam funcionando */
   var HASH_ALIASES = {
     'visao-geral': 'topo',
-    'engenharia': 'aplicacoes'
+    'engenharia': 'aplicacoes',
+    'janela-cega': 'o-que-faco' /* a simulação saiu; links antigos caem em O que resolvo */
   };
 
   var doc = document;
@@ -101,7 +102,7 @@ const META_PIXEL_ID = '';
     if (typeof window.fbq === 'function') window.fbq('track', 'Contact');
   }
   doc.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('a[href^="https://wa.me/"], a[data-wa-custom]')) trackContact();
+    if (e.target.closest && e.target.closest('a[href^="https://wa.me/"]')) trackContact();
   });
 
   var finePointer = isFinePointer();
@@ -844,134 +845,6 @@ const META_PIXEL_ID = '';
       }
     });
   }
-
-  /* ---------- Calculadora da janela cega ----------
-     N = (30 - dia do erro) + dia do fechamento, com meses de 30 dias. S = o menor valor entre 7 e N.
-     O resultado, a linha do tempo (variáveis --e, --n e --s) e o link do WhatsApp são atualizados a cada ajuste. */
-  (function initBlindWindow() {
-    var panel = $('#janela-cega');
-    var rErro = $('#jc-erro');
-    var rFecha = $('#jc-fecha');
-    var inCusto = $('#jc-custo');
-    var oErro = $('#jc-erro-out');
-    var oFecha = $('#jc-fecha-out');
-    var elN = $('#jc-n');
-    var elUnit = $('#jc-unit');
-    var elS = $('#jc-s');
-    var elValue = $('#jc-value');
-    var elValueN = $('#jc-v-n');
-    var elValueS = $('#jc-v-s');
-    var elCompare = $('#jc-compare');
-    var elCompareShort = $('#jc-compare-short');
-    var elValueRest = $('#jc-v-rest');
-    var chart = $('#jc-chart');
-    var cta = $('#jc-cta');
-    if (!panel || !rErro || !rFecha || !inCusto || !oErro || !oFecha || !elN || !elUnit || !elS ||
-        !elValue || !elValueN || !elValueS || !chart || !cta) return;
-    var costBox = inCusto.parentNode;
-
-    var DAYS_IN_MONTH = 30;
-    var WEEK = 7;
-    var currency = null;
-    try { currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }); } catch (e) { currency = null; }
-
-    function brl(value) {
-      if (currency) return currency.format(value);
-      return 'R$ ' + value.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-    }
-
-    function dias(n) { return n + (n === 1 ? ' dia' : ' dias'); }
-
-    /* Valor no formato pt-BR: "150", "1.500", "150,50" ou "1.500,50". Entrada inválida devolve null */
-    function parseMoney(raw) {
-      var s = String(raw == null ? '' : raw).replace(/R\$|\s/gi, '');
-      if (!s || !/^[\d.,]+$/.test(s)) return null;
-      var intPart;
-      var decPart = '';
-      var comma = s.indexOf(',');
-      if (comma !== -1) {
-        intPart = s.slice(0, comma);
-        decPart = s.slice(comma + 1);
-        if (/[.,]/.test(decPart)) return null;
-        if (intPart.indexOf('.') !== -1 && !/^\d{1,3}(\.\d{3})+$/.test(intPart)) return null;
-        intPart = intPart.replace(/\./g, '');
-      } else if (s.indexOf('.') !== -1) {
-        if (/^\d{1,3}(\.\d{3})+$/.test(s)) intPart = s.replace(/\./g, '');
-        else if (/^\d+\.\d{1,2}$/.test(s)) { intPart = s.split('.')[0]; decPart = s.split('.')[1]; }
-        else if (/^\d+\.$/.test(s)) intPart = s.slice(0, -1);
-        else return null;
-      } else {
-        intPart = s;
-      }
-      if (!intPart && !decPart) return null;
-      var value = parseFloat((intPart || '0') + (decPart ? '.' + decPart : ''));
-      return isFinite(value) && value >= 0 ? value : null;
-    }
-
-    function readDay(input, fallback) {
-      var v = parseInt(input.value, 10);
-      if (!isFinite(v)) v = fallback;
-      return clamp(v, 1, DAYS_IN_MONTH);
-    }
-
-    /* Parte preenchida do trilho (--p vai de 0 a 1) */
-    function setProgress(input) {
-      var min = Number(input.min) || 1;
-      var max = Number(input.max) || DAYS_IN_MONTH;
-      input.style.setProperty('--p', clamp((Number(input.value) - min) / (max - min), 0, 1).toFixed(4));
-    }
-
-    function render() {
-      var erro = readDay(rErro, 5);
-      var fechamento = readDay(rFecha, 15);
-      var n = (DAYS_IN_MONTH - erro) + fechamento;
-      var s = Math.min(WEEK, n);
-      var rawCusto = inCusto.value.trim();
-      var custo = parseMoney(rawCusto);
-      var invalidCusto = rawCusto !== '' && custo === null;
-
-      /* Custo inválido é ignorado (a linha de valor some) e o campo recebe só um aviso visual, sem texto */
-      if (invalidCusto) inCusto.setAttribute('aria-invalid', 'true'); else inCusto.removeAttribute('aria-invalid');
-      costBox.classList.toggle('is-invalid', invalidCusto);
-
-      oErro.textContent = erro;
-      oFecha.textContent = fechamento;
-      rFecha.setAttribute('aria-valuetext', fechamento + ' do mês seguinte');
-      setProgress(rErro);
-      setProgress(rFecha);
-
-      elN.textContent = n;
-      elUnit.textContent = n === 1 ? 'dia' : 'dias';
-      elS.textContent = dias(s);
-      /* Com janela de até 7 dias a comparação semanal não acrescenta nada: troca pela frase curta e tira a parte "contra até" do valor */
-      var shortGap = n <= WEEK;
-      if (elCompare) elCompare.hidden = shortGap;
-      if (elCompareShort) elCompareShort.hidden = !shortGap;
-      if (elValueRest) elValueRest.hidden = shortGap;
-
-      if (custo !== null && custo > 0 && isFinite(custo * n)) {
-        elValueN.textContent = brl(n * custo);
-        elValueS.textContent = brl(s * custo);
-        elValue.hidden = false;
-      } else {
-        elValue.hidden = true;
-      }
-
-      chart.style.setProperty('--e', erro);
-      chart.style.setProperty('--n', n);
-      chart.style.setProperty('--s', s);
-
-      /* Mensagem própria do botão. Com UTM ativa, ganha a mesma linha "Origem:" do formulário */
-      var message = 'Olá, Cauã! Fiz a conta da janela cega no seu site: um erro no meu negócio pode rodar ' +
-        dias(n) + ' até aparecer no fechamento. Gostaria de conversar sobre a minha operação.';
-      if (ORIGIN_LABEL) message += '\nOrigem: ' + ORIGIN_LABEL;
-      cta.setAttribute('href', waUrl(message));
-    }
-
-    panel.addEventListener('input', render);
-    window.addEventListener('pageshow', render);
-    render();
-  })();
 
   /* ---------- Barra fixa de ação (celular) ---------- */
   var sticky = $('#sticky-cta');

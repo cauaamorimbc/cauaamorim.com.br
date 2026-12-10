@@ -49,8 +49,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
 
-  <link rel="stylesheet" href="./styles.css?v=20261209e" />
-  <script src="./script.js?v=20261209e" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261210d" />
+  <script src="./script.js?v=20261210d" defer></script>
 
   <script type="application/ld+json">
   {
@@ -261,75 +261,6 @@
               </a>
             </div>
           </article>
-        </div>
-
-        <!-- Calculadora da janela cega (âncora #janela-cega). Sem JavaScript, só o exemplo estático aparece -->
-        <div class="blind" id="janela-cega" role="group" aria-labelledby="jc-title" data-reveal>
-          <div class="blind-grid">
-            <div class="blind-left">
-              <div class="blind-head">
-                <span class="chip chip-amber">Janela cega</span>
-                <h3 class="blind-title" id="jc-title"><span class="fgw">Quanto tempo um erro <span class="fg">f</span>ica rodando no seu negócio</span><span class="punct">?</span></h3>
-                <p class="blind-lead">Ajuste os dias ao seu calendário. Erro, aqui, é algo como taxa de cartão acima da contratada, venda que não entrou no banco ou conta paga duas vezes.</p>
-              </div>
-
-              <p class="blind-static">Exemplo: um erro no dia 5, com fechamento no dia 15 do mês seguinte, passa 40 dias sem ser visto.</p>
-
-              <div class="blind-controls">
-                <div class="blind-field">
-                  <div class="blind-field-head"><label for="jc-erro">O erro começa no dia</label> <output id="jc-erro-out" for="jc-erro" aria-live="off">5</output></div>
-                  <input type="range" id="jc-erro" min="1" max="30" step="1" value="5" style="--p: .1379" />
-                </div>
-                <div class="blind-field">
-                  <div class="blind-field-head"><label for="jc-fecha">O fechamento sai no dia</label> <output id="jc-fecha-out" for="jc-fecha" aria-live="off">15</output> <span class="blind-suffix">do mês seguinte</span></div>
-                  <input type="range" id="jc-fecha" min="1" max="30" step="1" value="15" style="--p: .4828" aria-valuetext="15 do mês seguinte" />
-                </div>
-                <div class="blind-field">
-                  <label class="blind-field-head" for="jc-custo">Custo do erro por dia <span class="optional">(opcional)</span></label>
-                  <div class="blind-money">
-                    <span class="blind-cur">R$</span>
-                    <input type="text" id="jc-custo" inputmode="decimal" autocomplete="off" maxlength="14" placeholder="Ex.: 150" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="blind-right">
-              <div class="blind-out">
-                <div class="blind-live" aria-live="polite" aria-atomic="true">
-                  <p class="blind-big"><strong class="blind-n" id="jc-n">40</strong> <span class="blind-unit" id="jc-unit">dias</span></p>
-                  <p class="blind-sentence">entre o erro acontecer e chegar ao fechamento.</p>
-                  <p class="blind-compare" id="jc-compare">Com o caixa conferido toda semana, um erro relevante aparece em até <strong class="v-cyan" id="jc-s">7 dias</strong>.</p>
-                  <p class="blind-compare" id="jc-compare-short" hidden>Nesse calendário, o erro já aparece em até uma semana.</p>
-                  <p class="blind-value" id="jc-value" hidden>Com esse custo por dia, são <strong class="v-amber" id="jc-v-n"></strong> até o fechamento<span id="jc-v-rest">, contra até <strong class="v-cyan" id="jc-v-s"></strong> com a conferência semanal</span>.</p>
-                </div>
-
-                <div class="jc-chart" id="jc-chart" aria-hidden="true">
-                  <div class="jc-flags">
-                    <span class="jc-flag jc-flag-a">Erro</span>
-                    <span class="jc-flag jc-flag-b">Fechamento</span>
-                  </div>
-                  <div class="jc-axis">
-                    <div class="jc-bars">
-                      <i class="jc-bar jc-bar-amber"></i>
-                      <i class="jc-bar jc-bar-cyan"></i>
-                      <i class="jc-tick jc-tick-a"></i>
-                      <i class="jc-tick jc-tick-b"></i>
-                    </div>
-                    <div class="jc-months"><span>Mês 1</span> <span>Mês 2</span></div>
-                  </div>
-                  <p class="jc-key"><i></i>Conferência semanal</p>
-                </div>
-
-                <p class="blind-note"><span class="fgw">Conta simpli<span class="fg">f</span>icada, com meses de 30 dias. Sem fechamento mensal, o erro roda até alguém notar a falta no caixa.</span></p>
-              </div>
-
-              <a class="btn btn-primary blind-cta" id="jc-cta" data-wa-custom href="https://wa.me/5585986978352?text=Ol%C3%A1%2C%20Cau%C3%A3!%20Fiz%20a%20conta%20da%20janela%20cega%20no%20seu%20site%3A%20um%20erro%20na%20minha%20empresa%20pode%20rodar%2040%20dias%20at%C3%A9%20aparecer%20no%20fechamento.%20Gostaria%20de%20conversar%20sobre%20a%20minha%20opera%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer">
-                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
-                Enviar este resultado pelo WhatsApp
-              </a>
-            </div>
-          </div>
         </div>
 
         <!-- Faixa final: duas linhas compactas de etiquetas, só texto -->
